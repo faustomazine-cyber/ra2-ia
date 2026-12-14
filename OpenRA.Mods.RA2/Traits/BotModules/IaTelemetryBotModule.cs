@@ -9,14 +9,15 @@
  */
 #endregion
 
+using System.Collections.Generic;
 using System.Linq;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.RA2.Traits
 {
-	[Desc("Bot da IA ra2-ia: grava periodicamente o estado da partida (economia, unidades, prédios) em ia.log.",
-		"Serve de base para medir o bot por regras e, depois, gerar dados para aprendizado.")]
+	[Desc("Bot da IA ra2-ia: grava periodicamente o estado da partida (economia, unidades, prédios) de todos os jogadores em ia.log,",
+		"e uma linha RESULTADO quando a partida termina. Serve para medir o bot e, depois, gerar dados para aprendizado.")]
 	public class IaTelemetryBotModuleInfo : ConditionalTraitInfo
 	{
 		[Desc("Intervalo (em ticks) entre registros. 25 ticks equivalem a cerca de 1 segundo na velocidade normal.")]
@@ -30,21 +31,22 @@ namespace OpenRA.Mods.RA2.Traits
 		const string Channel = "ia";
 		static bool channelCreated;
 
+		// Vários bots podem ter este módulo na mesma partida: só um registra por tick.
+		static World lastWorld;
+		static int lastLoggedTick = -1;
+		static bool resultWritten;
+
 		readonly World world;
-		readonly Player player;
-		PlayerResources resources;
 		int ticksUntilNext;
 
 		public IaTelemetryBotModule(Actor self, IaTelemetryBotModuleInfo info)
 			: base(info)
 		{
 			world = self.World;
-			player = self.Owner;
 		}
 
 		protected override void Created(Actor self)
 		{
-			resources = self.Trait<PlayerResources>();
 			if (!channelCreated)
 			{
 				Log.AddChannel(Channel, "ia.log");
@@ -56,17 +58,50 @@ namespace OpenRA.Mods.RA2.Traits
 
 		void IBotTick.BotTick(IBot bot)
 		{
-			if (--ticksUntilNext > 0)
+			var players = Players().ToList();
+
+			if (lastWorld != world)
+			{
+				lastWorld = world;
+				lastLoggedTick = -1;
+				resultWritten = false;
+				Log.Write(Channel, $"INICIO mapa={world.Map.Title} jogadores=" +
+					string.Join(",", players.Select(p => $"{p.PlayerName}[{p.Faction.InternalName}]")));
+			}
+
+			if (!resultWritten && players.Any(p => p.WinState != WinState.Undefined))
+			{
+				resultWritten = true;
+				var winners = players.Where(p => p.WinState == WinState.Won).Select(p => p.PlayerName);
+				Log.Write(Channel, $"RESULTADO tick={world.WorldTick} vencedor={string.Join("+", winners)} " +
+					string.Join(" ", players.Select(p => $"[{p.PlayerName}={p.WinState}]")));
+			}
+
+			if (--ticksUntilNext > 0 || lastLoggedTick == world.WorldTick)
 				return;
 
 			ticksUntilNext = Info.Interval;
+			lastLoggedTick = world.WorldTick;
 
-			var own = world.Actors.Where(a => a.Owner == player && !a.IsDead && a.IsInWorld).ToList();
-			var buildings = own.Count(a => a.Info.HasTraitInfo<BuildingInfo>());
-			var units = own.Count(a => a.Info.HasTraitInfo<MobileInfo>());
+			foreach (var p in players)
+			{
+				var own = world.Actors.Where(a => a.Owner == p && !a.IsDead && a.IsInWorld).ToList();
+				var buildings = own.Count(a => a.Info.HasTraitInfo<BuildingInfo>());
+				var units = own.Count(a => a.Info.HasTraitInfo<MobileInfo>());
+				var res = p.PlayerActor.TraitOrDefault<PlayerResources>();
+				var cash = res != null ? res.Cash + res.Resources : 0;
+				var earned = res != null ? res.Earned : 0;
+				var stats = p.PlayerActor.TraitOrDefault<PlayerStatistics>();
+				var combat = stats != null ? $" kills={stats.UnitsKilled + stats.BuildingsKilled} deaths={stats.UnitsDead + stats.BuildingsDead}" : "";
 
-			Log.Write(Channel, $"tick={world.WorldTick} player={player.PlayerName} cash={resources.Cash + resources.Resources} " +
-				$"buildings={buildings} units={units} won={player.WinState}");
+				Log.Write(Channel, $"tick={world.WorldTick} player={p.PlayerName} cash={cash} earned={earned} " +
+					$"buildings={buildings} units={units}{combat} won={p.WinState}");
+			}
+		}
+
+		IEnumerable<Player> Players()
+		{
+			return world.Players.Where(p => p.Playable && !p.NonCombatant);
 		}
 	}
 }

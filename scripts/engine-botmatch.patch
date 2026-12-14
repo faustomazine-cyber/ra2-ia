@@ -1,0 +1,46 @@
+diff --git a/OpenRA.Game/Game.cs b/OpenRA.Game/Game.cs
+index b4a2670..253d55e 100644
+--- a/OpenRA.Game/Game.cs
++++ b/OpenRA.Game/Game.cs
+@@ -270,7 +270,13 @@ void LobbyReady()
+ 			{
+ 				LobbyInfoChanged -= LobbyReady;
+ 				foreach (var o in setupOrders)
+-					om.IssueOrder(o);
++				{
++					// ra2-ia (local test patch): "{me}" becomes the local client index, for bot-vs-bot matches.
++					if (o.OrderString == "Command" && o.TargetString != null && o.TargetString.Contains("{me}"))
++						om.IssueOrder(Order.Command(o.TargetString.Replace("{me}", om.Connection.LocalClientId.ToString())));
++					else
++						om.IssueOrder(o);
++				}
+ 			}
+ 
+ 			LobbyInfoChanged += LobbyReady;
+@@ -965,6 +971,18 @@ public static void LoadMap(string launchMap)
+ 				Order.Command($"state {Session.ClientState.Ready}")
+ 			};
+ 
++			// ra2-ia (local test patch): RA2IA_BOTMATCH="ia,test" starts a bot-vs-bot match with the local player spectating.
++			var botMatch = Environment.GetEnvironmentVariable("RA2IA_BOTMATCH");
++			if (!string.IsNullOrEmpty(botMatch))
++			{
++				var bots = botMatch.Split(',');
++				var speed = Environment.GetEnvironmentVariable("RA2IA_SPEED") ?? "fastest";
++				orders = new List<Order> { Order.Command($"option gamespeed {speed}"), Order.Command("spectate") };
++				for (var i = 0; i < bots.Length; i++)
++					orders.Add(Order.Command($"slot_bot Multi{i} {{me}} {bots[i].Trim()}"));
++				orders.Add(Order.Command("startgame"));
++			}
++
+ 			var map = ModData.MapCache.SingleOrDefault(m => m.Uid == launchMap || Path.GetFileName(m.Package.Name) == launchMap);
+ 			if (map == null)
+ 				throw new ArgumentException($"Could not find map '{launchMap}'.");
+diff --git a/VERSION b/VERSION
+index 5c0d013..93a6735 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-{DEV_VERSION}
++release-20231010
+\ No newline at end of file
