@@ -17,6 +17,18 @@ cow:
 		ShadowStart: 202
 	die2:
 		ShadowStart: 217
+	die4:
+		Filename: nukedie.shp
+		Length: *
+		Tick: 50
+	die5:
+		Filename: yuridie.shp
+		Length: *
+		Tick: 80
+	die6:
+		Filename: electro.shp
+		Length: *
+		Tick: 80
 
 all:
 	Inherits: ^Animal
@@ -35,6 +47,18 @@ all:
 		ShadowStart: 202
 	die2:
 		ShadowStart: 217
+	die4:
+		Filename: nukedie.shp
+		Length: *
+		Tick: 50
+	die5:
+		Filename: yuridie.shp
+		Length: *
+		Tick: 80
+	die6:
+		Filename: electro.shp
+		Length: *
+		Tick: 80
 
 polarb:
 	Inherits: ^Animal
@@ -46,6 +70,18 @@ polarb:
 		Start: 116
 		Length: 6
 		Facings: 8
+	die4:
+		Filename: nukedie.shp
+		Length: *
+		Tick: 50
+	die5:
+		Filename: yuridie.shp
+		Length: *
+		Tick: 80
+	die6:
+		Filename: electro.shp
+		Length: *
+		Tick: 80
 
 josh:
 	Inherits: ^Animal

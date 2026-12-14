@@ -1,2 +1,12 @@
 ﻿data,tag,mapa,jogo,slot0,slot1,vencedor,tick,segundos,log
 2026-12-14T16:45:16,base,dustbowl,1,ia,test,IA Fausto,35064,871,20261214-164516_dustbowl_01.log
+2026-12-14T16:55:10,base,dustbowl,1,ia,test,erro(-1),,160,20261214-165510_dustbowl_01.log
+2026-12-14T16:56:30,base,tournament-2A,2,ia,test,Test AI,42450,80,20261214-165630_tournament-2A_02.log
+2026-12-14T16:57:31,base,tournament-2B,3,ia,test,IA Fausto,29596,60,20261214-165731_tournament-2B_03.log
+2026-12-14T16:59:11,base,pinch-point,4,ia,test,Test AI,51628,100,20261214-165911_pinch-point_04.log
+2026-12-14T17:00:21,base,dustbowl,5,test,ia,IA Fausto,18330,70,20261214-170021_dustbowl_05.log
+2026-12-14T17:00:51,base,tournament-2A,6,test,ia,Test AI,11601,30,20261214-170051_tournament-2A_06.log
+2026-12-14T17:01:42,base,tournament-2B,7,test,ia,Test AI,19109,50,20261214-170142_tournament-2B_07.log
+2026-12-14T17:03:32,base,pinch-point,8,test,ia,IA Fausto,52032,110,20261214-170332_pinch-point_08.log
+2026-12-14T17:06:42,base,dustbowl,9,ia,test,Test AI,54104,190,20261214-170642_dustbowl_09.log
+2026-12-14T17:07:53,base,tournament-2A,10,ia,test,IA Fausto,36370,70,20261214-170753_tournament-2A_10.log
