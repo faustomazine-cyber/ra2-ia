@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   Roda partidas bot contra bot no OpenRA (mod ra2) e grava o resultado.
 
@@ -104,7 +104,7 @@ for ($i = 0; $i -lt $Games; $i++) {
 	while ($true) {
 		Start-Sleep -Seconds 10
 		if (Test-Path $iaLog) {
-			$result = Select-String -Path $iaLog -Pattern "^.*RESULTADO .*$" | Select-Object -Last 1
+			$result = Select-String -Path $iaLog -Pattern "RESULTADO tick=\d+ vencedor=.*\[" | Select-Object -Last 1
 			if ($result) { break }
 		}
 		if ($p.HasExited) { break }
