@@ -3,22 +3,30 @@
   Roda partidas bot contra bot no OpenRA (mod ra2) e grava o resultado.
 
 .DESCRIPTION
-  Aplica scripts/engine-botmatch.patch na engine (se ainda nÃ£o aplicado), compila se preciso
-  e roda -Games partidas, alternando mapas e a ordem dos slots. Para cada partida guarda o
-  ia.log em partidas\ e acrescenta uma linha em partidas\resultados.csv.
+  Aplica scripts/engine-botmatch.patch na engine (se ainda nao aplicado), compila se preciso
+  e roda -Games partidas, uma por vez, no modo rapido.
+
+  As partidas vem em PARES ESPELHADOS: no mesmo mapa e com o mesmo par de faccoes por slot,
+  o bot joga primeiro no slot 0 e depois no slot 1. Assim faccao e lado do mapa se cancelam.
+  Cada par usa o proximo mapa de -Maps e o proximo par de -FactionPairs.
+
+  Para cada partida guarda o ia.log em partidas\ e acrescenta uma linha em partidas\resultados.csv.
   Precisa dos arquivos do RA2 em %APPDATA%\OpenRA\Content\ra2 (veja o README).
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File scripts\botmatch.ps1 -Games 10
+  powershell -ExecutionPolicy Bypass -File scripts\botmatch.ps1 -Games 20 -Tag v2
 #>
 param(
-	[int]$Games = 10,
+	[int]$Games = 20,
 	[string[]]$Maps = @("dustbowl", "tournament-2A", "tournament-2B", "pinch-point"),
+	# Pares "faccao do slot 0,faccao do slot 1". Use "" para faccao sorteada.
+	[string[]]$FactionPairs = @("america,russia", "korea,cuba", "england,libya", "france,iraq", "germany,russia"),
 	[string]$Bot = "ia",
 	[string]$Opponent = "test",
 	[string]$Speed = "fastest",
-	[int]$TimeoutMin = 45,
+	[int]$TimeoutMin = 15,
 	[int]$RenderMs = 1000,
+	[int]$PauseSec = 0,
 	[string]$Tag = "",
 	[switch]$NoBuild
 )
@@ -38,7 +46,7 @@ if (Test-Path $dotnetDir) { $env:Path = "$dotnetDir;$env:Path" }
 
 New-Item -ItemType Directory -Force $out | Out-Null
 if (-not (Test-Path $csv)) {
-	"data,tag,mapa,jogo,slot0,slot1,vencedor,tick,segundos,log" | Set-Content -Encoding utf8 $csv
+	"data,tag,mapa,jogo,slot0,slot1,vencedor,tick,segundos,log,fac0,fac1" | Set-Content -Encoding utf8 $csv
 }
 
 # 1. Patch da engine (modo bot contra bot)
@@ -50,14 +58,13 @@ if (-not (Select-String -Path $gameCs -Pattern "RA2IA_BOTMATCH" -Quiet)) {
 	$NoBuild = $false
 }
 
-# 2. CompilaÃ§Ã£o
+# 2. Compilacao (make.ps1 espera uma tecla no fim, por isso compilamos direto com dotnet)
 if (-not $NoBuild) {
 	Write-Host "Compilando..."
-	# (make.ps1 espera uma tecla no fim, por isso compilamos direto com dotnet)
 	& dotnet build (Join-Path $engine "OpenRA.Launcher\OpenRA.Launcher.csproj") -c Release -nologo -v q | Out-Null
-	if ($LASTEXITCODE -ne 0) { throw "Falha na compilaÃ§Ã£o da engine." }
+	if ($LASTEXITCODE -ne 0) { throw "Falha na compilacao da engine." }
 	& dotnet build (Join-Path $root "OpenRA.Mods.RA2.sln") -c Release -nologo -v q | Out-Null
-	if ($LASTEXITCODE -ne 0) { throw "Falha na compilaÃ§Ã£o do mod." }
+	if ($LASTEXITCODE -ne 0) { throw "Falha na compilacao do mod." }
 }
 
 # Nome exibido de cada tipo de bot (ModularBot Name em mods/ra2/rules/ai.yaml)
@@ -73,18 +80,21 @@ $exe = Join-Path $engine "bin\OpenRA.exe"
 $wins = 0; $played = 0
 
 for ($i = 0; $i -lt $Games; $i++) {
-	$map = $Maps[$i % $Maps.Count]
-	# Alterna a ordem dos slots a cada volta completa pelos mapas
-	$swap = ([math]::Floor($i / $Maps.Count) % 2) -eq 1
+	$pair = [math]::Floor($i / 2)
+	$map = $Maps[$pair % $Maps.Count]
+	$facs = $FactionPairs[$pair % $FactionPairs.Count]
+	$swap = ($i % 2) -eq 1
 	$slots = if ($swap) { @($Opponent, $Bot) } else { @($Bot, $Opponent) }
+	$facArr = if ($facs) { $facs.Split(",") } else { @("", "") }
 
 	Remove-Item $iaLog -ErrorAction SilentlyContinue
 	$env:RA2IA_BOTMATCH = ($slots -join ",")
+	$env:RA2IA_FACTIONS = $facs
 	$env:RA2IA_SPEED = $Speed
 	$env:RA2IA_RENDER_MS = "$RenderMs"
 
 	$start = Get-Date
-	Write-Host ("[{0}/{1}] {2}: {3} x {4}" -f ($i + 1), $Games, $map, $slots[0], $slots[1])
+	Write-Host ("[{0}/{1}] {2}: {3}({4}) x {5}({6})" -f ($i + 1), $Games, $map, $slots[0], $facArr[0], $slots[1], $facArr[1])
 	$p = Start-Process -FilePath $exe -WorkingDirectory $engine -PassThru -ArgumentList @(
 		"Game.Mod=ra2", "Engine.EngineDir=..", "Engine.LaunchPath=`"$root\launch-game.cmd`"",
 		"Engine.ModSearchPaths=`"$root\mods,./mods`"", "Launch.Map=$map",
@@ -117,12 +127,11 @@ for ($i = 0; $i -lt $Games; $i++) {
 
 	$played++
 	if ($winner -eq $botName) { $wins++ }
-	("{0},{1},{2},{3},{4},{5},{6},{7},{8},{9}" -f (Get-Date -Format s), $Tag, $map, ($i + 1), $slots[0], $slots[1], $winner, $tick, $secs, $name) |
+	("{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11}" -f (Get-Date -Format s), $Tag, $map, ($i + 1), $slots[0], $slots[1], $winner, $tick, $secs, $name, $facArr[0], $facArr[1]) |
 		Add-Content -Encoding utf8 $csv
 	Write-Host ("    vencedor: {0} (tick {1}, {2}s)" -f $winner, $tick, $secs)
+
+	if ($PauseSec -gt 0) { Start-Sleep -Seconds $PauseSec }
 }
 
 Write-Host ("RESUMO: {0} venceu {1} de {2} partidas ({3:P0})" -f $botName, $wins, $played, ($(if ($played) { $wins / $played } else { 0 })))
-
-
-

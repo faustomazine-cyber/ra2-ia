@@ -99,8 +99,18 @@ namespace OpenRA.Mods.RA2.Traits
 				var stats = p.PlayerActor.TraitOrDefault<PlayerStatistics>();
 				var combat = stats != null ? $" kills={stats.UnitsKilled + stats.BuildingsKilled} deaths={stats.UnitsDead + stats.BuildingsDead}" : "";
 
+				var refineries = own.Count(a => a.Info.HasTraitInfo<RefineryInfo>());
+				var harvesters = own.Count(a => a.Info.HasTraitInfo<HarvesterInfo>());
+				var army = own.Where(a => a.Info.HasTraitInfo<MobileInfo>() && a.Info.HasTraitInfo<AttackBaseInfo>()
+					&& !a.Info.HasTraitInfo<HarvesterInfo>()).ToList();
+
 				Log.Write(Channel, $"tick={world.WorldTick} player={p.PlayerName} cash={cash} earned={earned} " +
-					$"buildings={buildings} units={units}{combat} won={p.WinState}");
+					$"buildings={buildings} units={units}{combat} refineries={refineries} harvesters={harvesters} army={army.Count} won={p.WinState}");
+
+				// Composição do exército a cada ~1 minuto (na velocidade normal)
+				if (world.WorldTick % (Info.Interval * 12) < Info.Interval)
+					Log.Write(Channel, $"EXERCITO tick={world.WorldTick} player={p.PlayerName} " +
+						string.Join(",", army.GroupBy(a => a.Info.Name).OrderByDescending(g => g.Count()).Select(g => $"{g.Key}:{g.Count()}")));
 			}
 		}
 
