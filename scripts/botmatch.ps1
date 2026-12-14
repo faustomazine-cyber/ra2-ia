@@ -18,6 +18,7 @@ param(
 	[string]$Opponent = "test",
 	[string]$Speed = "fastest",
 	[int]$TimeoutMin = 45,
+	[int]$RenderMs = 1000,
 	[string]$Tag = "",
 	[switch]$NoBuild
 )
@@ -80,12 +81,14 @@ for ($i = 0; $i -lt $Games; $i++) {
 	Remove-Item $iaLog -ErrorAction SilentlyContinue
 	$env:RA2IA_BOTMATCH = ($slots -join ",")
 	$env:RA2IA_SPEED = $Speed
+	$env:RA2IA_RENDER_MS = "$RenderMs"
 
 	$start = Get-Date
 	Write-Host ("[{0}/{1}] {2}: {3} x {4}" -f ($i + 1), $Games, $map, $slots[0], $slots[1])
 	$p = Start-Process -FilePath $exe -WorkingDirectory $engine -PassThru -ArgumentList @(
 		"Game.Mod=ra2", "Engine.EngineDir=..", "Engine.LaunchPath=`"$root\launch-game.cmd`"",
-		"Engine.ModSearchPaths=`"$root\mods,./mods`"", "Launch.Map=$map")
+		"Engine.ModSearchPaths=`"$root\mods,./mods`"", "Launch.Map=$map",
+		"Sound.Mute=True", "Graphics.VSync=False")
 
 	$result = $null; $timedOut = $false
 	while ($true) {
@@ -120,4 +123,6 @@ for ($i = 0; $i -lt $Games; $i++) {
 }
 
 Write-Host ("RESUMO: {0} venceu {1} de {2} partidas ({3:P0})" -f $botName, $wins, $played, ($(if ($played) { $wins / $played } else { 0 })))
+
+
 

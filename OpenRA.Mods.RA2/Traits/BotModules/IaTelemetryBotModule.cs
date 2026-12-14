@@ -69,10 +69,15 @@ namespace OpenRA.Mods.RA2.Traits
 					string.Join(",", players.Select(p => $"{p.PlayerName}[{p.Faction.InternalName}]")));
 			}
 
-			if (!resultWritten && players.Any(p => p.WinState != WinState.Undefined))
+			// Fim de partida: alguém venceu, ou só resta um jogador que não perdeu
+			// (o estado "Won" pode chegar um tick depois do "Lost" do adversário).
+			var notLost = players.Where(p => p.WinState != WinState.Lost).ToList();
+			if (!resultWritten && (players.Any(p => p.WinState == WinState.Won) || (players.Count > 1 && notLost.Count <= 1)))
 			{
 				resultWritten = true;
-				var winners = players.Where(p => p.WinState == WinState.Won).Select(p => p.PlayerName);
+				var winners = players.Any(p => p.WinState == WinState.Won)
+					? players.Where(p => p.WinState == WinState.Won).Select(p => p.PlayerName)
+					: notLost.Select(p => p.PlayerName);
 				Log.Write(Channel, $"RESULTADO tick={world.WorldTick} vencedor={string.Join("+", winners)} " +
 					string.Join(" ", players.Select(p => $"[{p.PlayerName}={p.WinState}]")));
 			}
