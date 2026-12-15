@@ -100,6 +100,7 @@ namespace OpenRA.Mods.RA2.Traits
 				return;
 
 			var enemyActors = world.Actors.Where(a => enemies.Contains(a.Owner)).ToList();
+
 			// Força inimiga = exército + defesas fixas (prédios que atacam)
 			var enemyArmyStrength = enemyActors.Where(a => IsArmy(a) || (!a.IsDead && a.IsInWorld
 				&& a.Info.HasTraitInfo<BuildingInfo>() && a.Info.HasTraitInfo<AttackBaseInfo>())).Sum(Strength);
