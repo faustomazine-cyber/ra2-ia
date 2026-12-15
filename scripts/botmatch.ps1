@@ -33,7 +33,9 @@ param(
 	[string]$Tag = "",
 	# Força uma abertura da IA (chave de Openings em ai.yaml, IaBaseBuilderBotModule@ia)
 	[string]$Opening = "",
-	[switch]$NoBuild
+	[switch]$NoBuild,
+	# Parada antecipada: após cada par espelhado, descarta se 0 vitórias em 6+ partidas ou no máximo 1 em 8+
+	[switch]$NoEarlyStop
 )
 
 $ErrorActionPreference = "Stop"
@@ -165,6 +167,11 @@ for ($i = 0; $i -lt $Games; $i++) {
 	("{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11}" -f (Get-Date -Format s), $Tag, $map, ($i + 1), $slots[0], $slots[1], $winner, $tick, $secs, $name, $facArr[0], $facArr[1]) |
 		Add-Content -Encoding utf8 $csv
 	Write-Host ("    vencedor: {0} (tick {1}, {2}s)" -f $winner, $tick, $secs)
+
+	if (-not $NoEarlyStop -and ($played % 2) -eq 0 -and (($played -ge 6 -and $wins -eq 0) -or ($played -ge 8 -and $wins -le 1))) {
+		Write-Host ("DESCARTADA CEDO: {0} venceu {1} de {2}" -f $botName, $wins, $played)
+		break
+	}
 
 	if ($PauseSec -gt 0) { Start-Sleep -Seconds $PauseSec }
 }
