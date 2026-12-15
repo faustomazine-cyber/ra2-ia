@@ -17,7 +17,7 @@ jobs:
         run: sudo apt-get remove -y dotnet*
 
       - name: Clone Repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install .NET 6.0
         uses: actions/setup-dotnet@v5
@@ -55,7 +55,7 @@ jobs:
 
     steps:
       - name: Clone Repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Prepare Environment
         run: |
@@ -79,7 +79,7 @@ jobs:
 
     steps:
       - name: Clone Repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install .NET 6.0
         uses: actions/setup-dotnet@v5
