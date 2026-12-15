@@ -24,6 +24,15 @@ jobs:
         with:
           dotnet-version: '6.0.x'
 
+      - name: Pin .NET 6 SDK
+        # The runner image ships a newer SDK whose analyzers reject the pinned engine code.
+        shell: bash
+        run: |
+          SDK=$(dotnet --list-sdks | grep -m1 '^6\.' | cut -d' ' -f1)
+          echo "{\"sdk\":{\"version\":\"$SDK\",\"rollForward\":\"latestPatch\"}}" > global.json
+          cat global.json
+          dotnet --version
+
       - name: Prepare Environment
         run: |
           . mod.config;
@@ -76,6 +85,15 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '6.0.x'
+
+      - name: Pin .NET 6 SDK
+        # The runner image ships a newer SDK whose analyzers reject the pinned engine code.
+        shell: bash
+        run: |
+          SDK=$(dotnet --list-sdks | grep -m1 '^6\.' | cut -d' ' -f1)
+          echo "{\"sdk\":{\"version\":\"$SDK\",\"rollForward\":\"latestPatch\"}}" > global.json
+          cat global.json
+          dotnet --version
 
       - name: Check Code
         shell: powershell
