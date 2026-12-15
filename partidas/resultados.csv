@@ -33,3 +33,23 @@
 2026-12-14T18:21:24,v2,dustbowl,18,test,ia,Test AI,81256,270,20261214-182124_dustbowl_18.log,france,iraq
 2026-12-14T18:24:04,v2,tournament-2A,19,ia,test,IA Fausto,75985,160,20261214-182404_tournament-2A_19.log,germany,russia
 2026-12-14T18:32:05,v2,tournament-2A,20,test,ia,empate/tempo,,481,20261214-183205_tournament-2A_20.log,germany,russia
+2026-12-14T18:34:51,v3,dustbowl,1,ia,test,IA Fausto,28750,100,20261214-183451_dustbowl_01.log,america,russia
+2026-12-14T18:36:42,v3,dustbowl,2,test,ia,Test AI,33408,110,20261214-183642_dustbowl_02.log,america,russia
+2026-12-14T18:44:43,v3,tournament-2A,3,ia,test,empate/tempo,,481,20261214-184443_tournament-2A_03.log,korea,cuba
+2026-12-14T18:45:43,v3,tournament-2A,4,test,ia,IA Fausto,25629,60,20261214-184543_tournament-2A_04.log,korea,cuba
+2026-12-14T18:53:44,v3,tournament-2B,5,ia,test,empate/tempo,,481,20261214-185344_tournament-2B_05.log,england,libya
+2026-12-14T19:01:44,v3,tournament-2B,6,test,ia,empate/tempo,,481,20261214-190144_tournament-2B_06.log,england,libya
+2026-12-14T19:03:55,v3,pinch-point,7,ia,test,IA Fausto,58325,130,20261214-190355_pinch-point_07.log,france,iraq
+2026-12-14T19:05:25,v3,pinch-point,8,test,ia,Test AI,41786,90,20261214-190525_pinch-point_08.log,france,iraq
+2026-12-14T19:13:26,v3,dustbowl,9,ia,test,empate/tempo,,481,20261214-191326_dustbowl_09.log,germany,russia
+2026-12-14T19:17:06,v3,dustbowl,10,test,ia,Test AI,66360,220,20261214-191706_dustbowl_10.log,germany,russia
+2026-12-14T19:20:17,v3,tournament-2A,11,ia,test,IA Fausto,117759,190,20261214-192017_tournament-2A_11.log,america,russia
+2026-12-14T19:21:17,v3,tournament-2A,12,test,ia,IA Fausto,28727,60,20261214-192117_tournament-2A_12.log,america,russia
+2026-12-14T19:22:27,v3,tournament-2B,13,ia,test,IA Fausto,31625,70,20261214-192227_tournament-2B_13.log,korea,cuba
+2026-12-14T19:23:18,v3,tournament-2B,14,test,ia,IA Fausto,23162,50,20261214-192318_tournament-2B_14.log,korea,cuba
+2026-12-14T19:25:18,v3,pinch-point,15,ia,test,Test AI,59154,120,20261214-192518_pinch-point_15.log,england,libya
+2026-12-14T19:26:58,v3,pinch-point,16,test,ia,IA Fausto,47623,100,20261214-192658_pinch-point_16.log,england,libya
+2026-12-14T19:31:09,v3,dustbowl,17,ia,test,Test AI,68228,250,20261214-193109_dustbowl_17.log,france,iraq
+2026-12-14T19:33:39,v3,dustbowl,18,test,ia,Test AI,43655,150,20261214-193339_dustbowl_18.log,france,iraq
+2026-12-14T19:41:40,v3,tournament-2A,19,ia,test,empate/tempo,,481,20261214-194140_tournament-2A_19.log,germany,russia
+2026-12-14T19:43:00,v3,tournament-2A,20,test,ia,Test AI,40596,80,20261214-194300_tournament-2A_20.log,germany,russia
