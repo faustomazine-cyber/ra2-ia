@@ -45,3 +45,6 @@ _ReSharper.*/
 
 # IntelliJ files
 .idea
+
+# Logs de partidas (o resumo fica em partidas/resultados.csv)
+partidas/*.log

@@ -1,0 +1,137 @@
+diff --git a/OpenRA.Game/Game.cs b/OpenRA.Game/Game.cs
+index b4a2670..4ac2e30 100644
+--- a/OpenRA.Game/Game.cs
++++ b/OpenRA.Game/Game.cs
+@@ -270,7 +270,13 @@ void LobbyReady()
+ 			{
+ 				LobbyInfoChanged -= LobbyReady;
+ 				foreach (var o in setupOrders)
+-					om.IssueOrder(o);
++				{
++					// ra2-ia (local test patch): "{me}" becomes the local client index, for bot-vs-bot matches.
++					if (o.OrderString == "Command" && o.TargetString != null && o.TargetString.Contains("{me}"))
++						om.IssueOrder(Order.Command(o.TargetString.Replace("{me}", om.Connection.LocalClientId.ToString())));
++					else
++						om.IssueOrder(o);
++				}
+ 			}
+ 
+ 			LobbyInfoChanged += LobbyReady;
+@@ -796,6 +802,13 @@ static void Loop()
+ 					renderInterval = 200;
+ 				}
+ 
++				// ra2-ia (local test patch): same for fast bot-vs-bot matches, rendering every BotMatchRenderMs.
++				if (BotMatchFast && OrderManager.World != null && OrderManager.World.Type == WorldType.Regular)
++				{
++					logicInterval = 1;
++					renderInterval = BotMatchRenderMs;
++				}
++
+ 				var now = RunTime;
+ 
+ 				// If the logic has fallen behind too much, skip it and catch up
+@@ -815,7 +828,7 @@ static void Loop()
+ 						LogicTick();
+ 
+ 						// Force at least one render per tick during regular gameplay
+-						if (OrderManager.World != null && !OrderManager.World.IsLoadingGameSave && !OrderManager.World.IsReplay)
++						if (!BotMatchFast && OrderManager.World != null && !OrderManager.World.IsLoadingGameSave && !OrderManager.World.IsReplay)
+ 							renderBeforeNextTick = true;
+ 					}
+ 
+@@ -957,6 +970,10 @@ public static void BenchmarkMode(string prefix)
+ 			benchmark = new Benchmark(prefix);
+ 		}
+ 
++		// ra2-ia (local test patch): fast bot-vs-bot mode (see LoadMap).
++		public static bool BotMatchFast;
++		public static int BotMatchRenderMs = 500;
++
+ 		public static void LoadMap(string launchMap)
+ 		{
+ 			var orders = new List<Order>
+@@ -965,6 +982,60 @@ public static void LoadMap(string launchMap)
+ 				Order.Command($"state {Session.ClientState.Ready}")
+ 			};
+ 
++			// ra2-ia (local test patch): RA2IA_BOTMATCH="ia,test" starts a bot-vs-bot match with the local player spectating.
++			var botMatch = Environment.GetEnvironmentVariable("RA2IA_BOTMATCH");
++			if (!string.IsNullOrEmpty(botMatch))
++			{
++				BotMatchFast = Environment.GetEnvironmentVariable("RA2IA_FAST") != "0";
++				if (int.TryParse(Environment.GetEnvironmentVariable("RA2IA_RENDER_MS"), out var renderMs) && renderMs > 0)
++					BotMatchRenderMs = renderMs;
++
++				var bots = botMatch.Split(',');
++				var speed = Environment.GetEnvironmentVariable("RA2IA_SPEED") ?? "fastest";
++				orders = new List<Order> { Order.Command($"option gamespeed {speed}"), Order.Command("spectate") };
++				for (var i = 0; i < bots.Length; i++)
++					orders.Add(Order.Command($"slot_bot Multi{i} {{me}} {bots[i].Trim()}"));
++
++				// RA2IA_FACTIONS="america,russia" fixes each bot's faction (same order as the slots) before starting.
++				var factionList = Environment.GetEnvironmentVariable("RA2IA_FACTIONS");
++				if (string.IsNullOrEmpty(factionList))
++					orders.Add(Order.Command("startgame"));
++				else
++				{
++					var factions = factionList.Split(',').Select(f => f.Trim()).ToArray();
++					var started = false;
++					void SetFactionsThenStart()
++					{
++						if (started || OrderManager == null)
++							return;
++
++						var lobby = OrderManager.LobbyInfo;
++						var clients = Enumerable.Range(0, bots.Length).Select(i => lobby.ClientInSlot($"Multi{i}")).ToArray();
++						if (clients.Any(c => c == null || c.Bot == null))
++							return;
++
++						var pending = false;
++						for (var i = 0; i < clients.Length && i < factions.Length; i++)
++						{
++							if (clients[i].Faction != factions[i])
++							{
++								OrderManager.IssueOrder(Order.Command($"faction {clients[i].Index} {factions[i]}"));
++								pending = true;
++							}
++						}
++
++						if (pending)
++							return;
++
++						started = true;
++						LobbyInfoChanged -= SetFactionsThenStart;
++						OrderManager.IssueOrder(Order.Command("startgame"));
++					}
++
++					LobbyInfoChanged += SetFactionsThenStart;
++				}
++			}
++
+ 			var map = ModData.MapCache.SingleOrDefault(m => m.Uid == launchMap || Path.GetFileName(m.Package.Name) == launchMap);
+ 			if (map == null)
+ 				throw new ArgumentException($"Could not find map '{launchMap}'.");
+diff --git a/OpenRA.Game/Network/OrderManager.cs b/OpenRA.Game/Network/OrderManager.cs
+index 0bce45d..8747acc 100644
+--- a/OpenRA.Game/Network/OrderManager.cs
++++ b/OpenRA.Game/Network/OrderManager.cs
+@@ -204,6 +204,10 @@ public int SuggestedTimestep
+ 				if (World.IsLoadingGameSave)
+ 					return 1;
+ 
++				// ra2-ia (local test patch): bot-vs-bot matches run as fast as the CPU allows.
++				if (Game.BotMatchFast && !World.IsReplay)
++					return 1;
++
+ 				if (World.IsReplay)
+ 					return World.ReplayTimestep;
+ 
+diff --git a/VERSION b/VERSION
+index 5c0d013..93a6735 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-{DEV_VERSION}
++release-20231010
+\ No newline at end of file

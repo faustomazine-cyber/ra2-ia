@@ -1,0 +1,95 @@
+﻿data,tag,mapa,jogo,slot0,slot1,vencedor,tick,segundos,log,fac0,fac1
+2026-12-14T16:45:16,base,dustbowl,1,ia,test,IA Fausto,35064,871,20261214-164516_dustbowl_01.log
+2026-12-14T16:55:10,base,dustbowl,1,ia,test,erro(-1),,160,20261214-165510_dustbowl_01.log
+2026-12-14T16:56:30,base,tournament-2A,2,ia,test,Test AI,42450,80,20261214-165630_tournament-2A_02.log
+2026-12-14T16:57:31,base,tournament-2B,3,ia,test,IA Fausto,29596,60,20261214-165731_tournament-2B_03.log
+2026-12-14T16:59:11,base,pinch-point,4,ia,test,Test AI,51628,100,20261214-165911_pinch-point_04.log
+2026-12-14T17:00:21,base,dustbowl,5,test,ia,IA Fausto,18330,70,20261214-170021_dustbowl_05.log
+2026-12-14T17:00:51,base,tournament-2A,6,test,ia,Test AI,11601,30,20261214-170051_tournament-2A_06.log
+2026-12-14T17:01:42,base,tournament-2B,7,test,ia,Test AI,19109,50,20261214-170142_tournament-2B_07.log
+2026-12-14T17:03:32,base,pinch-point,8,test,ia,IA Fausto,52032,110,20261214-170332_pinch-point_08.log
+2026-12-14T17:06:42,base,dustbowl,9,ia,test,Test AI,54104,190,20261214-170642_dustbowl_09.log
+2026-12-14T17:07:53,base,tournament-2A,10,ia,test,IA Fausto,36370,70,20261214-170753_tournament-2A_10.log
+2026-12-14T17:12:48,v1,dustbowl,1,ia,test,IA Fausto,59448,220,20261214-171248_dustbowl_01.log
+2026-12-14T17:15:28,v1,tournament-2A,2,ia,test,IA Fausto,95990,160,20261214-171528_tournament-2A_02.log
+2026-12-14T17:24:19,v1,tournament-2B,3,ia,test,interrompida (IA Fausto dominando sem fechar),139876,720,20261214-v1_tournament-2B_03_interrompida.log
+2026-12-14T17:39:26,v2,dustbowl,1,ia,test,IA Fausto,113781,381,20261214-173926_dustbowl_01.log,america,russia
+2026-12-14T17:40:36,v2,dustbowl,2,test,ia,Test AI,19293,70,20261214-174036_dustbowl_02.log,america,russia
+2026-12-14T17:41:26,v2,tournament-2A,3,ia,test,IA Fausto,23301,50,20261214-174126_tournament-2A_03.log,korea,cuba
+2026-12-14T17:42:07,v2,tournament-2A,4,test,ia,IA Fausto,19911,40,20261214-174207_tournament-2A_04.log,korea,cuba
+2026-12-14T17:43:27,v2,tournament-2B,5,ia,test,IA Fausto,41697,80,20261214-174327_tournament-2B_05.log,england,libya
+2026-12-14T17:46:27,v2,tournament-2B,6,test,ia,IA Fausto,72620,180,20261214-174627_tournament-2B_06.log,england,libya
+2026-12-14T17:48:18,v2,pinch-point,7,ia,test,IA Fausto,48206,110,20261214-174818_pinch-point_07.log,france,iraq
+2026-12-14T17:50:18,v2,pinch-point,8,test,ia,IA Fausto,53382,120,20261214-175018_pinch-point_08.log,france,iraq
+2026-12-14T17:57:09,v2,dustbowl,9,ia,test,Test AI,105902,411,20261214-175709_dustbowl_09.log,germany,russia
+2026-12-14T17:58:40,v2,dustbowl,10,test,ia,Test AI,26687,90,20261214-175840_dustbowl_10.log,germany,russia
+2026-12-14T18:00:00,v2,tournament-2A,11,ia,test,IA Fausto,43510,80,20261214-180000_tournament-2A_11.log,america,russia
+2026-12-14T18:01:20,v2,tournament-2A,12,test,ia,Test AI,46001,80,20261214-180120_tournament-2A_12.log,america,russia
+2026-12-14T18:02:41,v2,tournament-2B,13,ia,test,IA Fausto,41244,80,20261214-180241_tournament-2B_13.log,korea,cuba
+2026-12-14T18:03:41,v2,tournament-2B,14,test,ia,IA Fausto,30783,60,20261214-180341_tournament-2B_14.log,korea,cuba
+2026-12-14T18:10:32,v2,pinch-point,15,ia,test,IA Fausto,215075,411,20261214-181032_pinch-point_15.log,england,libya
+2026-12-14T18:12:13,v2,pinch-point,16,test,ia,IA Fausto,42508,100,20261214-181213_pinch-point_16.log,england,libya
+2026-12-14T18:16:53,v2,dustbowl,17,ia,test,Test AI,78452,280,20261214-181653_dustbowl_17.log,france,iraq
+2026-12-14T18:21:24,v2,dustbowl,18,test,ia,Test AI,81256,270,20261214-182124_dustbowl_18.log,france,iraq
+2026-12-14T18:24:04,v2,tournament-2A,19,ia,test,IA Fausto,75985,160,20261214-182404_tournament-2A_19.log,germany,russia
+2026-12-14T18:32:05,v2,tournament-2A,20,test,ia,empate/tempo,,481,20261214-183205_tournament-2A_20.log,germany,russia
+2026-12-14T18:34:51,v3,dustbowl,1,ia,test,IA Fausto,28750,100,20261214-183451_dustbowl_01.log,america,russia
+2026-12-14T18:36:42,v3,dustbowl,2,test,ia,Test AI,33408,110,20261214-183642_dustbowl_02.log,america,russia
+2026-12-14T18:44:43,v3,tournament-2A,3,ia,test,empate/tempo,,481,20261214-184443_tournament-2A_03.log,korea,cuba
+2026-12-14T18:45:43,v3,tournament-2A,4,test,ia,IA Fausto,25629,60,20261214-184543_tournament-2A_04.log,korea,cuba
+2026-12-14T18:53:44,v3,tournament-2B,5,ia,test,empate/tempo,,481,20261214-185344_tournament-2B_05.log,england,libya
+2026-12-14T19:01:44,v3,tournament-2B,6,test,ia,empate/tempo,,481,20261214-190144_tournament-2B_06.log,england,libya
+2026-12-14T19:03:55,v3,pinch-point,7,ia,test,IA Fausto,58325,130,20261214-190355_pinch-point_07.log,france,iraq
+2026-12-14T19:05:25,v3,pinch-point,8,test,ia,Test AI,41786,90,20261214-190525_pinch-point_08.log,france,iraq
+2026-12-14T19:13:26,v3,dustbowl,9,ia,test,empate/tempo,,481,20261214-191326_dustbowl_09.log,germany,russia
+2026-12-14T19:17:06,v3,dustbowl,10,test,ia,Test AI,66360,220,20261214-191706_dustbowl_10.log,germany,russia
+2026-12-14T19:20:17,v3,tournament-2A,11,ia,test,IA Fausto,117759,190,20261214-192017_tournament-2A_11.log,america,russia
+2026-12-14T19:21:17,v3,tournament-2A,12,test,ia,IA Fausto,28727,60,20261214-192117_tournament-2A_12.log,america,russia
+2026-12-14T19:22:27,v3,tournament-2B,13,ia,test,IA Fausto,31625,70,20261214-192227_tournament-2B_13.log,korea,cuba
+2026-12-14T19:23:18,v3,tournament-2B,14,test,ia,IA Fausto,23162,50,20261214-192318_tournament-2B_14.log,korea,cuba
+2026-12-14T19:25:18,v3,pinch-point,15,ia,test,Test AI,59154,120,20261214-192518_pinch-point_15.log,england,libya
+2026-12-14T19:26:58,v3,pinch-point,16,test,ia,IA Fausto,47623,100,20261214-192658_pinch-point_16.log,england,libya
+2026-12-14T19:31:09,v3,dustbowl,17,ia,test,Test AI,68228,250,20261214-193109_dustbowl_17.log,france,iraq
+2026-12-14T19:33:39,v3,dustbowl,18,test,ia,Test AI,43655,150,20261214-193339_dustbowl_18.log,france,iraq
+2026-12-14T19:41:40,v3,tournament-2A,19,ia,test,empate/tempo,,481,20261214-194140_tournament-2A_19.log,germany,russia
+2026-12-14T19:43:00,v3,tournament-2A,20,test,ia,Test AI,40596,80,20261214-194300_tournament-2A_20.log,germany,russia
+2026-12-14T21:55:09,v4,dustbowl,1,ia,test,IA Fausto,45594,160,20261214-215509_dustbowl_01.log,america,russia
+2026-12-14T21:57:20,v4,dustbowl,2,test,ia,IA Fausto,38450,130,20261214-215720_dustbowl_02.log,america,russia
+2026-12-14T21:58:20,v4,tournament-2A,3,ia,test,IA Fausto,28156,60,20261214-215820_tournament-2A_03.log,korea,cuba
+2026-12-14T21:59:30,v4,tournament-2A,4,test,ia,IA Fausto,37253,70,20261214-215930_tournament-2A_04.log,korea,cuba
+2026-12-14T22:00:20,v4,tournament-2B,5,ia,test,IA Fausto,19848,50,20261214-220020_tournament-2B_05.log,england,libya
+2026-12-14T22:01:11,v4,tournament-2B,6,test,ia,IA Fausto,19478,50,20261214-220111_tournament-2B_06.log,england,libya
+2026-12-14T22:03:21,v4,pinch-point,7,ia,test,IA Fausto,63752,130,20261214-220321_pinch-point_07.log,france,iraq
+2026-12-14T22:05:11,v4,pinch-point,8,test,ia,IA Fausto,53393,110,20261214-220511_pinch-point_08.log,france,iraq
+2026-12-14T22:08:02,v4,dustbowl,9,ia,test,IA Fausto,50185,170,20261214-220802_dustbowl_09.log,germany,russia
+2026-12-14T22:09:52,v4,dustbowl,10,test,ia,Test AI,31526,110,20261214-220952_dustbowl_10.log,germany,russia
+2026-12-14T22:10:52,v4,tournament-2A,11,ia,test,Test AI,28905,60,20261214-221052_tournament-2A_11.log,america,russia
+2026-12-14T22:12:03,v4,tournament-2A,12,test,ia,IA Fausto,34908,70,20261214-221203_tournament-2A_12.log,america,russia
+2026-12-14T22:12:53,v4,tournament-2B,13,ia,test,IA Fausto,22984,50,20261214-221253_tournament-2B_13.log,korea,cuba
+2026-12-14T22:13:43,v4,tournament-2B,14,test,ia,IA Fausto,24078,50,20261214-221343_tournament-2B_14.log,korea,cuba
+2026-12-14T22:14:53,v4,pinch-point,15,ia,test,IA Fausto,30824,70,20261214-221453_pinch-point_15.log,england,libya
+2026-12-14T22:16:04,v4,pinch-point,16,test,ia,IA Fausto,33817,70,20261214-221604_pinch-point_16.log,england,libya
+2026-12-14T22:18:54,v4,dustbowl,17,ia,test,Test AI,46661,170,20261214-221854_dustbowl_17.log,france,iraq
+2026-12-14T22:21:45,v4,dustbowl,18,test,ia,IA Fausto,48283,170,20261214-222145_dustbowl_18.log,france,iraq
+2026-12-14T22:22:55,v4,tournament-2A,19,ia,test,IA Fausto,36316,70,20261214-222255_tournament-2A_19.log,germany,russia
+2026-12-14T22:23:55,v4,tournament-2A,20,test,ia,IA Fausto,27136,60,20261214-222355_tournament-2A_20.log,germany,russia
+2026-12-14T22:28:53,v4-novos-mapas,little-big-lake,1,ia,test,IA Fausto,25860,50,20261214-222853_little-big-lake_01.log,america,russia
+2026-12-14T22:30:23,v4-novos-mapas,little-big-lake,2,test,ia,IA Fausto,50294,90,20261214-223023_little-big-lake_02.log,america,russia
+2026-12-15T08:42:54,v4-novos-mapas,may-day,3,ia,test,empate/tempo,,36748,20261215-084254_may-day_03.log,korea,cuba
+2026-12-15T08:44:37,v4-novos-mapas,may-day,4,test,ia,IA Fausto,36247,101,20261215-084437_may-day_04.log,korea,cuba
+2026-12-15T08:44:47,v4-novos-mapas,the-alamo,5,ia,test,erro(-1),,10,20261215-084447_the-alamo_05.log,england,libya
+2026-12-15T08:45:07,v4-novos-mapas,the-alamo,6,test,ia,erro(-1),,20,20261215-084507_the-alamo_06.log,england,libya
+2026-12-15T08:47:27,v4-novos-mapas,pinch-point,7,ia,test,Test AI,55004,140,20261215-084727_pinch-point_07.log,france,iraq
+2026-12-15T08:49:28,v4-novos-mapas,pinch-point,8,test,ia,IA Fausto,48879,120,20261215-084928_pinch-point_08.log,france,iraq
+2026-12-15T08:50:28,v4-novos-mapas,little-big-lake,9,ia,test,Test AI,30237,60,20261215-085028_little-big-lake_09.log,germany,russia
+2026-12-15T08:51:48,v4-novos-mapas,little-big-lake,10,test,ia,IA Fausto,42089,80,20261215-085148_little-big-lake_10.log,germany,russia
+2026-12-15T08:52:58,v4-novos-mapas,may-day,11,ia,test,IA Fausto,33979,70,20261215-085258_may-day_11.log,america,russia
+2026-12-15T08:54:59,v4-novos-mapas,may-day,12,test,ia,IA Fausto,68577,120,20261215-085459_may-day_12.log,america,russia
+2026-12-15T08:55:09,v4-novos-mapas,the-alamo,13,ia,test,erro(-1),,10,20261215-085509_the-alamo_13.log,korea,cuba
+2026-12-15T08:55:19,v4-novos-mapas,the-alamo,14,test,ia,erro(-1),,10,20261215-085519_the-alamo_14.log,korea,cuba
+2026-12-15T08:57:19,v4-novos-mapas,pinch-point,15,ia,test,IA Fausto,57167,120,20261215-085719_pinch-point_15.log,england,libya
+2026-12-15T08:59:09,v4-novos-mapas,pinch-point,16,test,ia,Test AI,54256,110,20261215-085909_pinch-point_16.log,england,libya
+2026-12-15T09:00:10,v4-novos-mapas,little-big-lake,17,ia,test,IA Fausto,28549,60,20261215-090010_little-big-lake_17.log,france,iraq
+2026-12-15T09:01:20,v4-novos-mapas,little-big-lake,18,test,ia,IA Fausto,33699,70,20261215-090120_little-big-lake_18.log,france,iraq
+2026-12-15T09:02:40,v4-novos-mapas,may-day,19,ia,test,IA Fausto,40554,80,20261215-090240_may-day_19.log,germany,russia
+2026-12-15T09:05:01,v4-novos-mapas,may-day,20,test,ia,IA Fausto,75443,140,20261215-090500_may-day_20.log,germany,russia
