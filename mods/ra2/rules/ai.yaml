@@ -161,7 +161,7 @@ Player:
 		RequiresCondition: enable-test-ai
 	BuildingRepairBotModule:
 		RequiresCondition: enable-test-ai || enable-ia-ai
-	# --- IA Fausto v2: módulos próprios, baseados na pesquisa de estratégias do projeto ---
+	# --- IA Fausto v4 (v2 + estaleiro tardio, só para fechar o jogo contra estaleiros na água): módulos próprios, baseados na pesquisa de estratégias do projeto ---
 	HarvesterBotModule@ia:
 		RequiresCondition: enable-ia-ai
 		HarvesterTypes: harv, cmin
@@ -194,8 +194,8 @@ Player:
 			nahand: 1
 			gaweap: 4
 			naweap: 4
-			nayard: 0
-			gayard: 0
+			nayard: 1
+			gayard: 1
 			gadept: 1
 			nadept: 1
 			gaairc: 0
@@ -227,6 +227,11 @@ Player:
 			tesla: 2
 			atesla: 2
 			gtgcan: 1
+			nayard: 1
+			gayard: 1
+		BuildingDelays:
+			nayard: 30000
+			gayard: 30000
 		DefenseTypes: gapill, nasam, gtgcan, atesla, naflak, tesla, nalasr
 	SquadManagerBotModule@ia:
 		RequiresCondition: enable-ia-ai
@@ -258,7 +263,11 @@ Player:
 			apoc: 20
 			tnkd: 20
 			ttnk: 20
+			dest: 10
+			sub: 10
 		UnitLimits:
+			dest: 3
+			sub: 3
 			dog: 2
 			cmin: 10
 			harv: 10
