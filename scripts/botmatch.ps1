@@ -31,6 +31,8 @@ param(
 	[int]$RenderMs = 1000,
 	[int]$PauseSec = 0,
 	[string]$Tag = "",
+	# Força uma abertura da IA (chave de Openings em ai.yaml, IaBaseBuilderBotModule@ia)
+	[string]$Opening = "",
 	[switch]$NoBuild
 )
 
@@ -120,6 +122,7 @@ for ($i = 0; $i -lt $Games; $i++) {
 	$env:RA2IA_FACTIONS = $facs
 	$env:RA2IA_SPEED = $Speed
 	$env:RA2IA_RENDER_MS = "$RenderMs"
+	$env:RA2IA_OPENING = $Opening
 
 	$start = Get-Date
 	Write-Host ("[{0}/{1}] {2}: {3}({4}) x {5}({6})" -f ($i + 1), $Games, $map, $slots[0], $facArr[0], $slots[1], $facArr[1])

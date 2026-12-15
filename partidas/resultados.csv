@@ -117,3 +117,12 @@
 2026-12-15T09:56:24,smoke-brutal2,tournament-2A,1,brutal,ia4,IA Fausto v4,57639,100,20261215-095624_tournament-2A_01.log,america,russia
 2026-12-15T10:02:43,smoke-brutal3,tournament-2B,1,brutal,test,empate/tempo,,361,20261215-100243_tournament-2B_01.log,america,russia
 2026-12-15T10:06:06,smoke-brutal4,dustbowl,1,brutal,test,Test AI,48317,173,20261215-100606_dustbowl_01.log,america,russia
+2026-12-15T10:09:36,smoke-brutal5,dustbowl,1,brutal,test,Brutal (RA2),46407,143,20261215-100936_dustbowl_01.log,america,russia
+2026-12-15T10:12:08,smoke-brutal5,dustbowl,2,test,brutal,Brutal (RA2),49231,152,20261215-101208_dustbowl_02.log,russia,america
+2026-12-15T10:19:53,brutal-vs-test,dustbowl,1,brutal,test,Test AI,110369,456,20261215-101953_dustbowl_01.log,america,russia
+2026-12-15T10:21:25,brutal-vs-test,dustbowl,2,test,brutal,Test AI,26620,92,20261215-102125_dustbowl_02.log,america,russia
+2026-12-15T10:25:59,brutal-vs-test,tournament-2A,3,brutal,test,Test AI,137966,274,20261215-102559_tournament-2A_03.log,korea,cuba
+2026-12-15T10:28:48,smoke-abertura,dustbowl,1,ia,ia4,IA Fausto v4,14011,64,20261215-102848_dustbowl_01.log,america,russia
+2026-12-15T10:31:06,smoke-rush,tournament-2A,1,ia,ia4,IA Fausto v4,12550,32,20261215-103106_tournament-2A_01.log,america,russia
+2026-12-15T10:37:11,smoke-antirush,tournament-2A,1,ia,ia4,empate/tempo,,364,20261215-103711_tournament-2A_01.log,america,russia
+2026-12-15T10:38:14,smoke-antirush,tournament-2A,1,ia,ia4,IA Fausto v4,20593,42,20261215-103814_tournament-2A_01.log,america,russia

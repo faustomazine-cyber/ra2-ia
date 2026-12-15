@@ -178,8 +178,14 @@ Player:
 		RequiresCondition: enable-ia-ai
 		HarvesterTypes: harv, cmin
 		RefineryTypes: garefn, narefn
-	BaseBuilderBotModule@ia:
+	IaBaseBuilderBotModule@ia:
 		RequiresCondition: enable-ia-ai
+		# Aberturas fixas da pesquisa (pesquisa/aberturas-aliados.md): padrão Aliado, América paraquedas, anti-rush e rush de Grizzly. RA2IA_OPENING força uma; sem ela, sorteia.
+		Openings:
+			padrao: gapowr|napowr, gapile|nahand, dog, garefn|narefn, gaweap|naweap, cmin|harv, mtnk|htnk, mtnk|htnk, amradr|gaairc|naradr, mtnk|htnk, gapowr|napowr, mtnk|htnk, gatech|natech, mtnk|htnk
+			paraquedas: gapowr|napowr, gapile|nahand, garefn|narefn, amradr|gaairc|naradr, gaweap|naweap, cmin|harv, mtnk|htnk, mtnk|htnk, gapowr|napowr, mtnk|htnk, mtnk|htnk
+			antirush: gapowr|napowr, gapile|nahand, e1|e2, e1|e2, e1|e2, e1|e2, e1|e2, e1|e2, garefn|narefn, gaweap|naweap, gapill|nalasr, amradr|gaairc|naradr, gapowr|napowr, atesla|tesla, mtnk|htnk, fv|htk, mtnk|htnk
+			rush: gapowr|napowr, gapile|nahand, garefn|narefn, gaweap|naweap, gapowr|napowr, gaweap|naweap, mtnk|htnk, mtnk|htnk, mtnk|htnk, mtnk|htnk, fv|htk, mtnk|htnk, mtnk|htnk, mtnk|htnk, mtnk|htnk, fv|htk, !ataque-coletores:8
 		DefenseQueues: Support
 		ConstructionYardTypes: gacnst, nacnst
 		RefineryTypes: garefn, narefn
@@ -420,8 +426,8 @@ Player:
 			harv: 10
 			cmin: 10
 		UnitLimits:
-			harv: 6
-			cmin: 6
+			harv: 8
+			cmin: 8
 	BaseBuilderBotModule@brutal:
 		RequiresCondition: enable-brutal-ai
 		DefenseQueues: Support
@@ -435,6 +441,8 @@ Player:
 		MaxBaseRadius: 50
 		MinimumExcessPower: 50
 		MaximumExcessPower: 50
+		InititalMinimumRefineryCount: 2
+		AdditionalMinimumRefineryCount: 2
 		NewProductionCashThreshold: 100
 		BuildingLimits:
 			garefn: 4
@@ -455,8 +463,8 @@ Player:
 			naradr: 1
 			gatech: 1
 			natech: 1
-			gapill: 20
-			nalasr: 20
+			gapill: 10
+			nalasr: 10
 			atesla: 10
 			tesla: 10
 			nasam: 10
@@ -481,11 +489,18 @@ Player:
 			natech: 2
 			gadept: 2
 			nadept: 2
-			gapill: 20
-			nalasr: 20
+			gapill: 10
+			nalasr: 10
 			atesla: 16
 			tesla: 16
 			nasam: 14
 			naflak: 14
 			gagap: 1
+		BuildingDelays:
+			gapill: 2500
+			nalasr: 2500
+			atesla: 5000
+			tesla: 5000
+			nasam: 5000
+			naflak: 5000
 		DefenseTypes: gapill, nasam, atesla, naflak, tesla, nalasr
