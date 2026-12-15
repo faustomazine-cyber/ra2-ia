@@ -32,6 +32,8 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+# Com -File, "-Maps a,b,c" chega como um texto só: separa pelas vírgulas
+$Maps = @($Maps | ForEach-Object { $_ -split "," } | Where-Object { $_ })
 $root = Split-Path -Parent $PSScriptRoot
 $engine = Join-Path $root "engine"
 $out = Join-Path $root "partidas"

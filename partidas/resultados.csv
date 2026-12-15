@@ -73,3 +73,23 @@
 2026-12-14T22:21:45,v4,dustbowl,18,test,ia,IA Fausto,48283,170,20261214-222145_dustbowl_18.log,france,iraq
 2026-12-14T22:22:55,v4,tournament-2A,19,ia,test,IA Fausto,36316,70,20261214-222255_tournament-2A_19.log,germany,russia
 2026-12-14T22:23:55,v4,tournament-2A,20,test,ia,IA Fausto,27136,60,20261214-222355_tournament-2A_20.log,germany,russia
+2026-12-14T22:28:53,v4-novos-mapas,little-big-lake,1,ia,test,IA Fausto,25860,50,20261214-222853_little-big-lake_01.log,america,russia
+2026-12-14T22:30:23,v4-novos-mapas,little-big-lake,2,test,ia,IA Fausto,50294,90,20261214-223023_little-big-lake_02.log,america,russia
+2026-12-15T08:42:54,v4-novos-mapas,may-day,3,ia,test,empate/tempo,,36748,20261215-084254_may-day_03.log,korea,cuba
+2026-12-15T08:44:37,v4-novos-mapas,may-day,4,test,ia,IA Fausto,36247,101,20261215-084437_may-day_04.log,korea,cuba
+2026-12-15T08:44:47,v4-novos-mapas,the-alamo,5,ia,test,erro(-1),,10,20261215-084447_the-alamo_05.log,england,libya
+2026-12-15T08:45:07,v4-novos-mapas,the-alamo,6,test,ia,erro(-1),,20,20261215-084507_the-alamo_06.log,england,libya
+2026-12-15T08:47:27,v4-novos-mapas,pinch-point,7,ia,test,Test AI,55004,140,20261215-084727_pinch-point_07.log,france,iraq
+2026-12-15T08:49:28,v4-novos-mapas,pinch-point,8,test,ia,IA Fausto,48879,120,20261215-084928_pinch-point_08.log,france,iraq
+2026-12-15T08:50:28,v4-novos-mapas,little-big-lake,9,ia,test,Test AI,30237,60,20261215-085028_little-big-lake_09.log,germany,russia
+2026-12-15T08:51:48,v4-novos-mapas,little-big-lake,10,test,ia,IA Fausto,42089,80,20261215-085148_little-big-lake_10.log,germany,russia
+2026-12-15T08:52:58,v4-novos-mapas,may-day,11,ia,test,IA Fausto,33979,70,20261215-085258_may-day_11.log,america,russia
+2026-12-15T08:54:59,v4-novos-mapas,may-day,12,test,ia,IA Fausto,68577,120,20261215-085459_may-day_12.log,america,russia
+2026-12-15T08:55:09,v4-novos-mapas,the-alamo,13,ia,test,erro(-1),,10,20261215-085509_the-alamo_13.log,korea,cuba
+2026-12-15T08:55:19,v4-novos-mapas,the-alamo,14,test,ia,erro(-1),,10,20261215-085519_the-alamo_14.log,korea,cuba
+2026-12-15T08:57:19,v4-novos-mapas,pinch-point,15,ia,test,IA Fausto,57167,120,20261215-085719_pinch-point_15.log,england,libya
+2026-12-15T08:59:09,v4-novos-mapas,pinch-point,16,test,ia,Test AI,54256,110,20261215-085909_pinch-point_16.log,england,libya
+2026-12-15T09:00:10,v4-novos-mapas,little-big-lake,17,ia,test,IA Fausto,28549,60,20261215-090010_little-big-lake_17.log,france,iraq
+2026-12-15T09:01:20,v4-novos-mapas,little-big-lake,18,test,ia,IA Fausto,33699,70,20261215-090120_little-big-lake_18.log,france,iraq
+2026-12-15T09:02:40,v4-novos-mapas,may-day,19,ia,test,IA Fausto,40554,80,20261215-090240_may-day_19.log,germany,russia
+2026-12-15T09:05:01,v4-novos-mapas,may-day,20,test,ia,IA Fausto,75443,140,20261215-090500_may-day_20.log,germany,russia
