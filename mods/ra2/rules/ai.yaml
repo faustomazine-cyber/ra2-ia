@@ -180,9 +180,9 @@ Player:
 		RefineryTypes: garefn, narefn
 	IaBaseBuilderBotModule@ia:
 		RequiresCondition: enable-ia-ai
-		# Aberturas fixas da pesquisa (pesquisa/aberturas-aliados.md): padrão Aliado, América paraquedas, anti-rush e rush de Grizzly. RA2IA_OPENING força uma; sem ela, sorteia.
+		# Aberturas fixas da pesquisa (pesquisa/aberturas-aliados.md): Aliado econômico (3 refinarias; a padrão foi descartada: 6V 13D 1E), América paraquedas, anti-rush e rush de Grizzly. RA2IA_OPENING força uma; sem ela, sorteia.
 		Openings:
-			padrao: gapowr|napowr, gapile|nahand, dog, garefn|narefn, gaweap|naweap, cmin|harv, mtnk|htnk, mtnk|htnk, amradr|gaairc|naradr, mtnk|htnk, gapowr|napowr, mtnk|htnk, gatech|natech, mtnk|htnk
+			economico: gapowr|napowr, garefn|narefn, gapile|nahand, garefn|narefn, gaweap|naweap, garefn|narefn, cmin|harv, cmin|harv, cmin|harv, mtnk|htnk, fv|htk, mtnk|htnk, mtnk|htnk, gapowr|napowr, mtnk|htnk, amradr|gaairc|naradr
 			paraquedas: gapowr|napowr, gapile|nahand, garefn|narefn, amradr|gaairc|naradr, gaweap|naweap, cmin|harv, mtnk|htnk, mtnk|htnk, gapowr|napowr, mtnk|htnk, mtnk|htnk
 			antirush: gapowr|napowr, gapile|nahand, e1|e2, e1|e2, e1|e2, e1|e2, e1|e2, e1|e2, garefn|narefn, gaweap|naweap, gapill|nalasr, amradr|gaairc|naradr, gapowr|napowr, atesla|tesla, mtnk|htnk, fv|htk, mtnk|htnk
 			rush: gapowr|napowr, gapile|nahand, garefn|narefn, gaweap|naweap, gapowr|napowr, gaweap|naweap, mtnk|htnk, mtnk|htnk, mtnk|htnk, mtnk|htnk, fv|htk, mtnk|htnk, mtnk|htnk, mtnk|htnk, mtnk|htnk, fv|htk, !ataque-coletores:8

@@ -35,7 +35,9 @@ param(
 	[string]$Opening = "",
 	[switch]$NoBuild,
 	# Parada antecipada: após cada par espelhado, descarta se 0 vitórias em 6+ partidas ou no máximo 1 em 8+
-	[switch]$NoEarlyStop
+	[switch]$NoEarlyStop,
+	# Por padrão, após cada par espelhado, faz commit e push de partidas/resultados.csv na branch atual
+	[switch]$NoPushResults
 )
 
 $ErrorActionPreference = "Stop"
@@ -167,6 +169,15 @@ for ($i = 0; $i -lt $Games; $i++) {
 	("{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11}" -f (Get-Date -Format s), $Tag, $map, ($i + 1), $slots[0], $slots[1], $winner, $tick, $secs, $name, $facArr[0], $facArr[1]) |
 		Add-Content -Encoding utf8 $csv
 	Write-Host ("    vencedor: {0} (tick {1}, {2}s)" -f $winner, $tick, $secs)
+
+	if (-not $NoPushResults -and ($played % 2) -eq 0) {
+		try {
+			git -C $root add partidas/resultados.csv
+			git -C $root -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "Resultados: $Tag $wins/$played" -- partidas/resultados.csv 2>&1 | Out-Null
+			git -C $root -c user.name=Claude -c user.email=noreply@anthropic.com pull --no-rebase -q 2>&1 | Out-Null
+			git -C $root push -q 2>&1 | Out-Null
+		} catch { }
+	}
 
 	if (-not $NoEarlyStop -and ($played % 2) -eq 0 -and (($played -ge 6 -and $wins -eq 0) -or ($played -ge 8 -and $wins -le 1))) {
 		Write-Host ("DESCARTADA CEDO: {0} venceu {1} de {2}" -f $botName, $wins, $played)
