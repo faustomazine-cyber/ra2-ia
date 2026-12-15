@@ -169,6 +169,19 @@
 	HandicapFirepowerMultiplier:
 	HandicapDamageMultiplier:
 	HandicapProductionTimeMultiplier:
+	# ra2-ia: bônus da IA Brutal do RA2 (tabela [Easy] das regras originais, aplicada à IA na dificuldade máxima)
+	GrantConditionOnBotOwner@brutal:
+		Condition: brutal-ai
+		Bots: brutal
+	DamageMultiplier@brutal:
+		RequiresCondition: brutal-ai
+		Modifier: 83
+	ReloadDelayMultiplier@brutal:
+		RequiresCondition: brutal-ai
+		Modifier: 80
+	ProductionTimeMultiplier@brutal:
+		Prerequisites: brutal-ai-bonus
+		Multiplier: 80
 
 ^GainsExperience:
 	GainsExperience:

@@ -127,6 +127,31 @@ index 0bce45d..8747acc 100644
  				if (World.IsReplay)
  					return World.ReplayTimestep;
  
+diff --git a/OpenRA.Platforms.Default/Sdl2PlatformWindow.cs b/OpenRA.Platforms.Default/Sdl2PlatformWindow.cs
+index 00affa0..6c40093 100644
+--- a/OpenRA.Platforms.Default/Sdl2PlatformWindow.cs
++++ b/OpenRA.Platforms.Default/Sdl2PlatformWindow.cs
+@@ -233,9 +233,20 @@ public Sdl2PlatformWindow(Size requestEffectiveWindowSize, WindowMode windowMode
+ 				if (Platform.CurrentPlatform == PlatformType.OSX && windowMode == WindowMode.Fullscreen)
+ 					SDL.SDL_SetHint(SDL.SDL_HINT_VIDEO_HIGHDPI_DISABLED, "1");
+ 
++				// ra2-ia (local test patch): bot-vs-bot matches open minimized and without stealing focus
++				var botMatch = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("RA2IA_BOTMATCH"));
++				if (botMatch)
++				{
++					windowFlags |= SDL.SDL_WindowFlags.SDL_WINDOW_MINIMIZED;
++					SDL.SDL_SetHint("SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN", "1");
++				}
++
+ 				window = SDL.SDL_CreateWindow("OpenRA", SDL.SDL_WINDOWPOS_CENTERED_DISPLAY(videoDisplay), SDL.SDL_WINDOWPOS_CENTERED_DISPLAY(videoDisplay),
+ 					windowSize.Width, windowSize.Height, windowFlags);
+ 
++				if (botMatch)
++					SDL.SDL_MinimizeWindow(window);
++
+ 				if (Platform.CurrentPlatform == PlatformType.Linux)
+ 				{
+ 					// The KDE task switcher limits itself to the 128px icon unless we
 diff --git a/VERSION b/VERSION
 index 5c0d013..93a6735 100644
 --- a/VERSION

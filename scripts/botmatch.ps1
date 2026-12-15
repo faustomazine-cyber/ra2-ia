@@ -21,6 +21,9 @@ param(
 	[string[]]$Maps = @("dustbowl", "tournament-2A", "tournament-2B", "pinch-point"),
 	# Pares "faccao do slot 0,faccao do slot 1". Use "" para faccao sorteada.
 	[string[]]$FactionPairs = @("america,russia", "korea,cuba", "england,libya", "france,iraq", "germany,russia"),
+	# Se definido, o bot joga SEMPRE com esta facção; o oponente usa -OpponentFactions em rodízio.
+	[string]$BotFaction = "",
+	[string[]]$OpponentFactions = @("russia", "cuba", "libya", "iraq", "america", "england", "korea", "france", "germany"),
 	[string]$Bot = "ia",
 	[string]$Opponent = "test",
 	[string]$Speed = "fastest",
@@ -34,6 +37,7 @@ param(
 $ErrorActionPreference = "Stop"
 # Com -File, "-Maps a,b,c" chega como um texto só: separa pelas vírgulas
 $Maps = @($Maps | ForEach-Object { $_ -split "," } | Where-Object { $_ })
+$OpponentFactions = @($OpponentFactions | ForEach-Object { $_ -split "," } | Where-Object { $_ })
 $root = Split-Path -Parent $PSScriptRoot
 $engine = Join-Path $root "engine"
 $out = Join-Path $root "partidas"
@@ -79,6 +83,23 @@ function Get-BotName([string]$type) {
 $botName = Get-BotName $Bot
 
 $exe = Join-Path $engine "bin\OpenRA.exe"
+
+# O SDL mostra a janela ao criar e às vezes a restaura: minimiza de novo sempre que ela aparecer.
+# Se a janela do jogo tomou o foco, SW_MINIMIZE devolve o foco à janela anterior; senão SW_SHOWMINNOACTIVE.
+Add-Type -Namespace Ra2Ia -Name Win -MemberDefinition @"
+[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int cmd);
+[DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
+[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+"@
+function Hide-GameWindow($proc) {
+	try {
+		$proc.Refresh()
+		$h = $proc.MainWindowHandle
+		if ($h -eq [IntPtr]::Zero -or [Ra2Ia.Win]::IsIconic($h)) { return }
+		$cmd = if ([Ra2Ia.Win]::GetForegroundWindow() -eq $h) { 6 } else { 7 }
+		[Ra2Ia.Win]::ShowWindow($h, $cmd) | Out-Null
+	} catch { }
+}
 $wins = 0; $played = 0
 
 for ($i = 0; $i -lt $Games; $i++) {
@@ -88,6 +109,11 @@ for ($i = 0; $i -lt $Games; $i++) {
 	$swap = ($i % 2) -eq 1
 	$slots = if ($swap) { @($Opponent, $Bot) } else { @($Bot, $Opponent) }
 	$facArr = if ($facs) { $facs.Split(",") } else { @("", "") }
+	if ($BotFaction) {
+		$opp = $OpponentFactions[$pair % $OpponentFactions.Count]
+		$facArr = if ($swap) { @($opp, $BotFaction) } else { @($BotFaction, $opp) }
+		$facs = $facArr -join ","
+	}
 
 	Remove-Item $iaLog -ErrorAction SilentlyContinue
 	$env:RA2IA_BOTMATCH = ($slots -join ",")
@@ -97,14 +123,18 @@ for ($i = 0; $i -lt $Games; $i++) {
 
 	$start = Get-Date
 	Write-Host ("[{0}/{1}] {2}: {3}({4}) x {5}({6})" -f ($i + 1), $Games, $map, $slots[0], $facArr[0], $slots[1], $facArr[1])
+	# Janela minimizada e sem roubar o foco (o patch do motor também minimiza); prioridade baixa para não atrapalhar o PC
 	$p = Start-Process -FilePath $exe -WorkingDirectory $engine -PassThru -ArgumentList @(
 		"Game.Mod=ra2", "Engine.EngineDir=..", "Engine.LaunchPath=`"$root\launch-game.cmd`"",
 		"Engine.ModSearchPaths=`"$root\mods,./mods`"", "Launch.Map=$map",
-		"Sound.Mute=True", "Graphics.VSync=False")
+		"Sound.Mute=True", "Graphics.VSync=False", "Graphics.Mode=Windowed")
+	try { $p.PriorityClass = [Diagnostics.ProcessPriorityClass]::BelowNormal } catch { }
 
-	$result = $null; $timedOut = $false
+	$result = $null; $timedOut = $false; $n = 0
 	while ($true) {
-		Start-Sleep -Seconds 10
+		Start-Sleep -Seconds 1
+		Hide-GameWindow $p
+		if ((++$n % 10) -ne 0) { continue }
 		if (Test-Path $iaLog) {
 			$result = Select-String -Path $iaLog -Pattern "RESULTADO tick=\d+ vencedor=.*\[" | Select-Object -Last 1
 			if ($result) { break }

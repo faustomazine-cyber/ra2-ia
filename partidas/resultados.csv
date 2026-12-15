@@ -93,3 +93,27 @@
 2026-12-15T09:01:20,v4-novos-mapas,little-big-lake,18,test,ia,IA Fausto,33699,70,20261215-090120_little-big-lake_18.log,france,iraq
 2026-12-15T09:02:40,v4-novos-mapas,may-day,19,ia,test,IA Fausto,40554,80,20261215-090240_may-day_19.log,germany,russia
 2026-12-15T09:05:01,v4-novos-mapas,may-day,20,test,ia,IA Fausto,75443,140,20261215-090500_may-day_20.log,germany,russia
+2026-12-15T09:14:42,v4eua-vs-v4,dustbowl,1,ia,ia4,IA Fausto v4,93907,351,20261215-091442_dustbowl_01.log,america,russia
+2026-12-15T09:22:03,v4eua-vs-v4,dustbowl,2,ia4,ia,IA Fausto,130035,441,20261215-092203_dustbowl_02.log,russia,america
+2026-12-15T09:23:43,v4eua-vs-v4,tournament-2A,3,ia,ia4,IA Fausto v4,55950,100,20261215-092343_tournament-2A_03.log,america,cuba
+2026-12-15T09:24:44,v4eua-vs-v4,tournament-2A,4,ia4,ia,IA Fausto v4,32843,60,20261215-092444_tournament-2A_04.log,cuba,america
+2026-12-15T09:25:34,v4eua-vs-v4,tournament-2B,5,ia,ia4,IA Fausto v4,20896,50,20261215-092534_tournament-2B_05.log,america,libya
+2026-12-15T09:26:44,v4eua-vs-v4,tournament-2B,6,ia4,ia,IA Fausto v4,38963,70,20261215-092644_tournament-2B_06.log,libya,america
+2026-12-15T09:29:04,v4eua-vs-v4,pinch-point,7,ia,ia4,IA Fausto v4,67380,140,20261215-092904_pinch-point_07.log,america,iraq
+2026-12-15T09:31:55,v4eua-vs-v4,pinch-point,8,ia4,ia,IA Fausto v4,73995,170,20261215-093155_pinch-point_08.log,iraq,america
+2026-12-15T09:33:15,v4eua-vs-v4,little-big-lake,9,ia,ia4,IA Fausto,41908,80,20261215-093315_little-big-lake_09.log,america,america
+2026-12-15T09:34:25,v4eua-vs-v4,little-big-lake,10,ia4,ia,IA Fausto,32483,70,20261215-093425_little-big-lake_10.log,america,america
+2026-12-15T09:35:36,v4eua-vs-v4,may-day,11,ia,ia4,IA Fausto,31917,70,20261215-093536_may-day_11.log,america,england
+2026-12-15T09:37:06,v4eua-vs-v4,may-day,12,ia4,ia,IA Fausto v4,50664,90,20261215-093706_may-day_12.log,england,america
+2026-12-15T09:40:56,v4eua-vs-v4,dustbowl,13,ia,ia4,IA Fausto,61643,230,20261215-094056_dustbowl_13.log,america,korea
+2026-12-15T09:41:57,v4eua-vs-v4,dustbowl,14,ia4,ia,IA Fausto v4,15388,60,20261215-094157_dustbowl_14.log,korea,america
+2026-12-15T09:42:47,v4eua-vs-v4,tournament-2A,15,ia,ia4,IA Fausto,26116,50,20261215-094247_tournament-2A_15.log,america,france
+2026-12-15T09:44:47,v4eua-vs-v4,tournament-2A,16,ia4,ia,IA Fausto,70029,120,20261215-094447_tournament-2A_16.log,france,america
+2026-12-15T09:45:47,v4eua-vs-v4,tournament-2B,17,ia,ia4,IA Fausto v4,27620,60,20261215-094547_tournament-2B_17.log,america,germany
+2026-12-15T09:47:08,v4eua-vs-v4,tournament-2B,18,ia4,ia,IA Fausto v4,46768,80,20261215-094708_tournament-2B_18.log,germany,america
+2026-12-15T09:48:48,v4eua-vs-v4,pinch-point,19,ia,ia4,IA Fausto v4,44084,100,20261215-094848_pinch-point_19.log,america,russia
+2026-12-15T09:49:58,v4eua-vs-v4,pinch-point,20,ia4,ia,IA Fausto,33864,70,20261215-094958_pinch-point_20.log,russia,america
+2026-12-15T09:53:56,smoke-brutal,dustbowl,1,brutal,test,Brutal (RA2),37505,140,20261215-095356_dustbowl_01.log,america,russia
+2026-12-15T09:56:24,smoke-brutal2,tournament-2A,1,brutal,ia4,IA Fausto v4,57639,100,20261215-095624_tournament-2A_01.log,america,russia
+2026-12-15T10:02:43,smoke-brutal3,tournament-2B,1,brutal,test,empate/tempo,,361,20261215-100243_tournament-2B_01.log,america,russia
+2026-12-15T10:06:06,smoke-brutal4,dustbowl,1,brutal,test,Test AI,48317,173,20261215-100606_dustbowl_01.log,america,russia

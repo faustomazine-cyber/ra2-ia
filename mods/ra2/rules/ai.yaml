@@ -5,16 +5,28 @@ Player:
 	ModularBot@ia:
 		Name: IA Fausto
 		Type: ia
+	ModularBot@ia4:
+		Name: IA Fausto v4
+		Type: ia4
+	ModularBot@brutal:
+		Name: Brutal (RA2)
+		Type: brutal
 	GrantConditionOnBotOwner@test:
 		Condition: enable-test-ai
 		Bots: test
 	GrantConditionOnBotOwner@ia:
 		Condition: enable-ia-ai
 		Bots: ia
+	GrantConditionOnBotOwner@ia4:
+		Condition: enable-ia4-ai
+		Bots: ia4
+	GrantConditionOnBotOwner@brutal-player:
+		Condition: enable-brutal-ai
+		Bots: brutal
 	IaTelemetryBotModule:
-		RequiresCondition: enable-ia-ai
+		RequiresCondition: enable-ia-ai || enable-ia4-ai || enable-brutal-ai
 	SupportPowerBotModule@test:
-		RequiresCondition: enable-test-ai || enable-ia-ai
+		RequiresCondition: enable-test-ai || enable-ia-ai || enable-ia4-ai || enable-brutal-ai
 		Decisions:
 			airborne:
 				OrderName: AmericanParatroopers
@@ -153,14 +165,14 @@ Player:
 			cmin: 8
 			harv: 8
 	McvManagerBotModule@test:
-		RequiresCondition: enable-test-ai || enable-ia-ai
+		RequiresCondition: enable-test-ai || enable-ia-ai || enable-ia4-ai || enable-brutal-ai
 		McvTypes: amcv, smcv
 		ConstructionYardTypes: gacnst, nacnst
 		McvFactoryTypes: gaweap, naweap
 	HarvesterBotModule@test:
 		RequiresCondition: enable-test-ai
 	BuildingRepairBotModule:
-		RequiresCondition: enable-test-ai || enable-ia-ai
+		RequiresCondition: enable-test-ai || enable-ia-ai || enable-ia4-ai || enable-brutal-ai
 	# --- IA Fausto v4 (v2 + estaleiro tardio, só para fechar o jogo contra estaleiros na água): módulos próprios, baseados na pesquisa de estratégias do projeto ---
 	HarvesterBotModule@ia:
 		RequiresCondition: enable-ia-ai
@@ -274,3 +286,206 @@ Player:
 	IaFinisherBotModule:
 		RequiresCondition: enable-ia-ai
 		ExcludedTypes: cmin, harv, amcv, smcv, dog, engineer
+	# --- IA Fausto v4 CONGELADA (adversário de referência; não alterar). Cópia da v4: (v2 + estaleiro tardio, só para fechar o jogo contra estaleiros na água): módulos próprios, baseados na pesquisa de estratégias do projeto ---
+	HarvesterBotModule@ia4:
+		RequiresCondition: enable-ia4-ai
+		HarvesterTypes: harv, cmin
+		RefineryTypes: garefn, narefn
+	BaseBuilderBotModule@ia4:
+		RequiresCondition: enable-ia4-ai
+		DefenseQueues: Support
+		ConstructionYardTypes: gacnst, nacnst
+		RefineryTypes: garefn, narefn
+		PowerTypes: gapowr, napowr, nanrct
+		BarracksTypes: gapile, nahand
+		VehiclesFactoryTypes: gaweap, naweap
+		ProductionTypes: gapile, nahand, gaweap, naweap
+		NavalProductionTypes: nayard, gayard
+		MaxBaseRadius: 50
+		InititalMinimumRefineryCount: 1
+		AdditionalMinimumRefineryCount: 2
+		MinimumExcessPower: 60
+		MaximumExcessPower: 200
+		ExcessPowerIncrement: 40
+		ExcessPowerIncreaseThreshold: 4
+		NewProductionCashThreshold: 2000
+		BuildingLimits:
+			garefn: 6
+			narefn: 6
+			gapowr: 10
+			napowr: 10
+			nanrct: 1
+			gapile: 1
+			nahand: 1
+			gaweap: 4
+			naweap: 4
+			nayard: 1
+			gayard: 1
+			gadept: 1
+			nadept: 1
+			gaairc: 0
+			amradr: 1
+			naradr: 1
+			gatech: 1
+			natech: 1
+			gagap: 1
+		BuildingFractions:
+			garefn: 30
+			narefn: 30
+			gapowr: 30
+			napowr: 25
+			nanrct: 10
+			gapile: 2
+			nahand: 2
+			gaweap: 10
+			naweap: 10
+			amradr: 2
+			naradr: 2
+			gatech: 1
+			natech: 1
+			gadept: 1
+			nadept: 1
+			gapill: 3
+			nalasr: 3
+			nasam: 1
+			naflak: 1
+			tesla: 2
+			atesla: 2
+			gtgcan: 1
+			nayard: 1
+			gayard: 1
+		BuildingDelays:
+			nayard: 30000
+			gayard: 30000
+		DefenseTypes: gapill, nasam, gtgcan, atesla, naflak, tesla, nalasr
+	SquadManagerBotModule@ia4:
+		RequiresCondition: enable-ia4-ai
+		SquadSize: 12
+		SquadSizeRandomBonus: 4
+		ExcludeFromSquadsTypes: cmin, harv, amcv, smcv, dog, engineer
+		ConstructionYardTypes: gacnst, nacnst
+		NavalUnitsTypes: dest, aegis, dlph, carrier, sub, hyd, sqd
+		NavalProductionTypes: nayard, gayard
+		AirUnitsTypes: jumpjet, shad, zep, orca, beag
+		ProtectionTypes: gacnst, gapowr, gapile, garefn, gaairc, amradr, gaweap, gayard, gadept, gatech, gapill, nasam, gtgcan, gaorep, gaspysat, gagap, gaweat, gacsph, atesla, nacnst, napowr, nahand, narefn, naradr, naweap, nayard, nadept, nanrct, natech, naclon, napsis, nairon, namisl, naflak, tesla, nalasr, amcv, cmin, smcv, harv
+	UnitBuilderBotModule@ia4:
+		RequiresCondition: enable-ia4-ai
+		IdleBaseUnitsMaximum: 20
+		UnitsToBuild:
+			e1: 15
+			e2: 15
+			flakt: 10
+			shk: 5
+			snipe: 2
+			cmin: 40
+			harv: 40
+			htnk: 60
+			htk: 20
+			mtnk: 60
+			fv: 30
+			sref: 10
+			mgtk: 15
+			apoc: 20
+			tnkd: 20
+			ttnk: 20
+			dest: 10
+			sub: 10
+		UnitLimits:
+			dest: 3
+			sub: 3
+			dog: 2
+			cmin: 10
+			harv: 10
+	IaFinisherBotModule@ia4:
+		RequiresCondition: enable-ia4-ai
+		ExcludedTypes: cmin, harv, amcv, smcv, dog, engineer
+	# --- Brutal (RA2): recriação da IA de escaramuça do RA2 original. Times e ataques vêm do ai.ini do jogo instalado (lido em tempo de execução); a base segue a seção [AI] do rules.ini ---
+	ProvidesPrerequisite@brutal:
+		Prerequisite: brutal-ai-bonus
+		RequiresCondition: enable-brutal-ai
+	Ra2ScriptedAiBotModule@brutal:
+		RequiresCondition: enable-brutal-ai
+		Difficulty: 2
+		TeamDelay: 300
+		UnitAliases:
+			adog: dog
+			sengineer: engineer
+	HarvesterBotModule@brutal:
+		RequiresCondition: enable-brutal-ai
+		HarvesterTypes: harv, cmin
+		RefineryTypes: garefn, narefn
+	UnitBuilderBotModule@brutal:
+		RequiresCondition: enable-brutal-ai
+		UnitsToBuild:
+			harv: 10
+			cmin: 10
+		UnitLimits:
+			harv: 6
+			cmin: 6
+	BaseBuilderBotModule@brutal:
+		RequiresCondition: enable-brutal-ai
+		DefenseQueues: Support
+		ConstructionYardTypes: gacnst, nacnst
+		RefineryTypes: garefn, narefn
+		PowerTypes: gapowr, napowr, nanrct
+		BarracksTypes: gapile, nahand
+		VehiclesFactoryTypes: gaweap, naweap
+		ProductionTypes: gapile, nahand, gaweap, naweap, gaairc, amradr
+		NavalProductionTypes: nayard, gayard
+		MaxBaseRadius: 50
+		MinimumExcessPower: 50
+		MaximumExcessPower: 50
+		NewProductionCashThreshold: 100
+		BuildingLimits:
+			garefn: 4
+			narefn: 4
+			gapowr: 10
+			napowr: 10
+			nanrct: 2
+			gapile: 2
+			nahand: 2
+			gaweap: 2
+			naweap: 2
+			nayard: 1
+			gayard: 1
+			gadept: 1
+			nadept: 1
+			gaairc: 2
+			amradr: 2
+			naradr: 1
+			gatech: 1
+			natech: 1
+			gapill: 20
+			nalasr: 20
+			atesla: 10
+			tesla: 10
+			nasam: 10
+			naflak: 10
+			gagap: 1
+		BuildingFractions:
+			garefn: 16
+			narefn: 16
+			gapowr: 25
+			napowr: 20
+			nanrct: 10
+			gapile: 16
+			nahand: 16
+			gaweap: 10
+			naweap: 10
+			nayard: 1
+			gayard: 1
+			gaairc: 10
+			amradr: 10
+			naradr: 2
+			gatech: 2
+			natech: 2
+			gadept: 2
+			nadept: 2
+			gapill: 20
+			nalasr: 20
+			atesla: 16
+			tesla: 16
+			nasam: 14
+			naflak: 14
+			gagap: 1
+		DefenseTypes: gapill, nasam, atesla, naflak, tesla, nalasr
